@@ -53,6 +53,7 @@ BatchNormalization
 Dropout
           ↓
 Dense (120 classes, Softmax)
+```
 
 ## ⚙️ Training Strategy
 
@@ -73,7 +74,7 @@ Training was performed in two distinct stages to maximize stability and accuracy
 ### 🔧 Techniques Used
 * Transfer Learning & Fine-tuning
 * Batch Normalization Freezing
-* Data Augmentation
+* Data Augmentation, Regularization, Dropout
 * Learning Rate Scheduling & Early Stopping
 * `tf.data` optimized input pipelines
 
@@ -83,7 +84,7 @@ The model demonstrates strong generalization capabilities with minimal overfitti
 
 | Metric | Value |
 | :--- | :--- |
-| **Training Accuracy** | ~92% |
+| **Training Accuracy** | ~94% |
 | **Validation Accuracy** | **94.7%** |
 | **Overfitting Status** | Minimal |
 
@@ -110,69 +111,7 @@ dog-breed-classification/
 └── demo_screenshots/          # Images for README/Demo
     ├── prediction1.png
     └── prediction2.png
-
-It looks like the previous response got cut off due to length limits. Here is the rest of the content, properly formatted as Markdown to match the first part.
-
-You can append this directly to the previous text in your README.md.
-
-Markdown
-
-## ⚙️ Training Strategy
-
-Training was performed in two distinct stages to maximize stability and accuracy.
-
-### 🔹 Stage 1: Feature Extraction
-* **Status:** EfficientNetV2 backbone **frozen**.
-* **Trainable:** Only the classification head.
-* **Optimizer:** Adam (LR: `1e-4`).
-* **Purpose:** Learn task-specific features without disturbing pretrained ImageNet representations.
-
-### 🔹 Stage 2: Fine-Tuning
-* **Status:** Selective unfreezing of the top EfficientNet blocks (approx. last 30 layers).
-* **Batch Normalization:** **All Batch Normalization layers were frozen.**
-* **Optimizer:** Low learning rate (≤ `1e-6`).
-* **Key Insight:** BatchNorm freezing was critical to maintain stable training when using small batch sizes during fine-tuning.
-
-### 🔧 Techniques Used
-* Transfer Learning & Fine-tuning
-* Batch Normalization Freezing
-* Data Augmentation
-* Learning Rate Scheduling & Early Stopping
-* `tf.data` optimized input pipelines
-
-## 📊 Results
-
-The model demonstrates strong generalization capabilities with minimal overfitting.
-
-| Metric | Value |
-| :--- | :--- |
-| **Training Accuracy** | ~92% |
-| **Validation Accuracy** | **94.7%** |
-| **Overfitting Status** | Minimal |
-
-### 🔍 Key Observations
-> * Fine-tuning too many layers reduced performance due to feature drift.
-> * Selective unfreezing produced the best results.
-> * **BatchNorm freezing significantly improved fine-tuning stability.**
-> * EfficientNetV2 pretrained features transfer exceptionally well to animal classification tasks.
-
-## 📁 Project Structure
-
-```bash
-dog-breed-classification/
-│
-├── notebook.ipynb             # Training and analysis notebook
-├── README.md                  # Project documentation
-│
-├── classifier/
-│   ├── final_model.keras      # Trained model file
-│   ├── class_names.npy        # Class labels
-│   ├── app.py                 # Streamlit application
-│   └── requirements.txt       # Python dependencies
-│
-└── demo_screenshots/          # Images for README/Demo
-    ├── prediction1.png
-    └── prediction2.png
+```
 🖥️ Demo
 A lightweight Streamlit app is included to visualize inference.
 
@@ -182,12 +121,10 @@ Upload any dog image.
 
 Predict breed with confidence scores.
 
-Display Top-5 predictions.
-
-⚠️ Note: The model is large (EfficientNetV2, 384×384). On CPU-only Windows systems, initial model loading may take several minutes or stall due to TensorFlow limitations.
+Display Top-3 predictions.
 
 🛠 Technologies Used
-Core: Python, NumPy
+Core: Python, NumPy, Pandas
 
 DL Framework: TensorFlow / Keras
 
@@ -196,15 +133,6 @@ Visualization: Matplotlib
 Interface: Streamlit
 
 Hardware: Kaggle GPU
-
-🚀 Future Improvements
-[ ] Test-Time Augmentation (TTA) for higher inference accuracy.
-
-[ ] Model Ensembling.
-
-[ ] Inference optimization using ONNX or TensorRT.
-
-[ ] Cloud deployment via HuggingFace Spaces or FastAPI.
 
 ✅ Conclusion
 This project demonstrates an end-to-end deep learning workflow, including dataset preprocessing, transfer learning, fine-tuning strategy design, and inference pipeline implementation.
